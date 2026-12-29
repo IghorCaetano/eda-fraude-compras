@@ -41,14 +41,14 @@ Os arquivos de dados não estão neste repositório (veja `.gitignore`) — são
 
 Este projeto usa [uv](https://docs.astral.sh/uv/) para gerenciar o ambiente.
 
-\`\`\`bash
+```bash
 git clone https://github.com/IghorCaetano/eda-fraude-compras.git
 cd eda-fraude-compras
 
 uv sync
 
 # abrir os notebooks no VS Code e selecionar o kernel do .venv criado pelo uv
-\`\`\`
+```
 
 ## Limitações e próximos passos
 
