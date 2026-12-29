@@ -1,51 +1,58 @@
 # Capstone de Fraudes
 
-[Uma frase curta descrevendo o projeto: análise exploratória de compras e fraudes.]
+Análise exploratória em Python (pandas, matplotlib, seaborn) de uma base de ~150 mil compras, em busca de padrões de fraude sem um alvo de investigação definido de antemão.
 
 ## O problema
 
-[Que problema esse projeto tenta resolver? Ex.: entender onde e como as fraudes se concentram na base de compras.]
+Entender onde e como as fraudes se concentram na base de compras.
 
 ## Os dados
 
-- `compras_marco.xlsx` — [descrição: período, nº de linhas, origem]
-- `compras_abril.csv` — [descrição]
-- `documentos.json` — [descrição]
+- `compras_marco.xlsx` — compras de março/2020, 76.961 registros.
+- `compras_abril.csv` — compras de abril/2020, 73.289 registros.
+- `documentos.json` — status de entrega de 3 documentos por compra (150.000 registros).
 
-Colunas principais: [preencher conforme a limpeza avançar — ex.: data, hora, dia da semana, valor, país, produto, documento entregue, marcação de fraude, scores do modelo...]
+As três bases foram unificadas (`concat` + `merge`) em um único conjunto com 150.000 compras (após remoção de 250 duplicatas), 21 colunas, incluindo:
 
-> Os arquivos de dados não estão neste repositório (veja `.gitignore`). Para rodar o projeto, coloque os arquivos originais em `1.data/raw/`.
+- `id_compra`, `data_compra`, `valor_compra`, `pais`, `produto`, `categoria_produto`
+- `score_1` a `score_10` e `score_fraude_modelo` — scores pré-calculados de um modelo de risco já existente
+- `entrega_doc_1`, `entrega_doc_2`, `entrega_doc_3` — se cada um dos 3 documentos foi entregue (Y/N)
+- `fraude` — variável alvo (1 = fraude, 0 = legítima)
+- `pais_agrupado`, `dia_semana`, `hora_compra` — atributos derivados na limpeza
+
+Os arquivos de dados não estão neste repositório (veja `.gitignore`) — são fornecidos pelo curso (UNIPDS) como base de exercício. Para rodar o projeto, coloque os arquivos originais em `1.data/raw/`.
 
 ## Etapas (notebooks)
 
 | # | Notebook | O que faz |
 |---|----------|-----------|
-| 1 | `2.notebooks/1_carregamento.ipynb` | [carregar e unificar as três bases] |
-| 2 | `2.notebooks/2_limpeza.ipynb` | [inconsistências, nulos, formatação] |
-| 3 | `2.notebooks/3_analise_univariada.ipynb` | [histogramas, box plot, barras] |
-| 4 | `2.notebooks/4_analise_bivariada.ipynb` | [groupby, pivot table, correlação] |
-
-*(ajuste os nomes/quantidade de notebooks conforme o que você for criando)*
+| 1 | `2.notebooks/1-carregamento-dados.ipynb` | Carrega as 3 bases (Excel, CSV, JSON) e unifica em `df_completo` |
+| 2 | `2.notebooks/2-limpeza_dados.ipynb` | Corrige tipos, trata nulos e duplicatas, cria `pais_agrupado`, `dia_semana`, `hora_compra` |
+| 3 | `2.notebooks/3-analise_univariada.ipynb` | Distribuição de valores, taxa de fraude, distribuição por país |
+| 4 | `2.notebooks/4-analise_bivariada.ipynb` | Fraude por valor, por dia/hora, por entrega de documento, correlação entre scores |
 
 ## Principais descobertas
 
-[Preencher ao final, com números — "X% vs Y%", não "fraude é mais comum em tal situação". Vale puxar aqui os gráficos mais importantes de `3.reports/figures/`.]
+- **Brasil e Argentina concentram ~95% das fraudes**, acompanhando sua própria concentração de volume (BR 74,4% + AR 21,3% do total de compras).
+- **As fraudes se concentram fora do horário comercial, com pico de madrugada** — por volta das 3h, a taxa de fraude passa de 20–27% em vários dias da semana, bem acima da taxa geral de 5%.
+- **O valor exposto à fraude é desproporcional ao volume**: só 5% das compras são fraude, mas isso representa R$ 547.271,12 — ticket médio de R$ 72,97, cerca de 74% maior que o ticket médio das compras legítimas (R$ 41,97).
 
 ## Como rodar
 
 Este projeto usa [uv](https://docs.astral.sh/uv/) para gerenciar o ambiente.
 
-```bash
-# clonar o repositório
-git clone <url-do-seu-repo>
-cd capstone-fraude
+\`\`\`bash
+git clone https://github.com/IghorCaetano/eda-fraude-compras.git
+cd eda-fraude-compras
 
-# instalar as dependências na versão exata usada no projeto
 uv sync
 
-# abrir os notebooks (VS Code: selecionar o kernel do .venv criado pelo uv)
-```
+# abrir os notebooks no VS Code e selecionar o kernel do .venv criado pelo uv
+\`\`\`
 
 ## Limitações e próximos passos
 
-[O que ficou de fora, o que daria pra aprofundar depois.]
+- A base é fornecida pelo curso para fins de exercício — os padrões encontrados não devem ser extrapolados para dados reais de produção.
+- O modelo de risco existente (`score_fraude_modelo`) ainda não foi avaliado quantitativamente contra a fraude real — próximo passo natural quando o módulo de Machine Learning da pós começar.
+- `score_4` e `score_10` têm correlação alta entre si (0,59) — pode valer investigar se carregam a mesma informação.
+- Próximo passo: usar os padrões daqui como base para treinar e avaliar um modelo de classificação de fraude.
