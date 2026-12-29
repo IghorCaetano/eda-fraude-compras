@@ -1,0 +1,17 @@
+[project]
+name = "eda-fraude-compras"
+version = "0.1.0"
+description = "Analise exploratoria de compras e fraudes"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn",
+    "ipykernel",
+    "openpyxl",
+]
+
+[tool.uv]
+package = false
