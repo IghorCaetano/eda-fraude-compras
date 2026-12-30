@@ -6,17 +6,19 @@ Análise exploratória em Python (pandas, matplotlib, seaborn) de uma base de ~1
 
 Entender onde e como as fraudes se concentram na base de compras.
 
+A apresentação com o resumo dos achados está em [`Capstone-Fraudes.pptx`](3.reports/figures/Capstone-Fraudes.pptx).
+
 ## Os dados
 
 - `compras_marco.xlsx` — compras de março/2020, 76.961 registros.
 - `compras_abril.csv` — compras de abril/2020, 73.289 registros.
 - `documentos.json` — status de entrega de 3 documentos por compra (150.000 registros).
 
-As três bases foram unificadas (`concat` + `merge`) em um único conjunto com 150.000 compras (após remoção de 250 duplicatas), 21 colunas, incluindo:
+As três bases foram unificadas (`concat` + `merge`) em um único conjunto com 150.000 compras (após a remoção de 250 duplicatas) e 24 colunas (21 originais e 3 derivadas na limpeza), incluindo:
 
 - `id_compra`, `data_compra`, `valor_compra`, `pais`, `produto`, `categoria_produto`
 - `score_1` a `score_10` e `score_fraude_modelo` — scores pré-calculados de um modelo de risco já existente
-- `entrega_doc_1`, `entrega_doc_2`, `entrega_doc_3` — se cada um dos 3 documentos foi entregue (Y/N)
+- `entrega_doc_1`, `entrega_doc_2`, `entrega_doc_3` — se cada um dos 3 documentos foi entregue (1 = sim, 0 = não)
 - `fraude` — variável alvo (1 = fraude, 0 = legítima)
 - `pais_agrupado`, `dia_semana`, `hora_compra` — atributos derivados na limpeza
 
@@ -33,8 +35,8 @@ Os arquivos de dados não estão neste repositório (veja `.gitignore`) — são
 
 ## Principais descobertas
 
-- **Brasil e Argentina concentram ~95% das fraudes**, acompanhando sua própria concentração de volume (BR 74,4% + AR 21,3% do total de compras).
-- **As fraudes se concentram fora do horário comercial, com pico de madrugada** — por volta das 3h, a taxa de fraude passa de 20–27% em vários dias da semana, bem acima da taxa geral de 5%.
+- **Brasil e Argentina concentram 95,7% das compras da base** (BR 74,4% + AR 21,3%).
+- **A taxa de fraude é mais alta na madrugada**: o pico de cada dia da semana ocorre às 2h ou às 3h e vai de 13,8% (domingo) a 27,4% (sexta, 3h), frente à taxa geral de 5%.
 - **O valor exposto à fraude é desproporcional ao volume**: só 5% das compras são fraude, mas isso representa R$ 547.271,12 — ticket médio de R$ 72,97, cerca de 74% maior que o ticket médio das compras legítimas (R$ 41,97).
 
 ## Como rodar
@@ -53,6 +55,6 @@ uv sync
 ## Limitações e próximos passos
 
 - A base é fornecida pelo curso para fins de exercício — os padrões encontrados não devem ser extrapolados para dados reais de produção.
-- O modelo de risco existente (`score_fraude_modelo`) ainda não foi avaliado quantitativamente contra a fraude real — próximo passo natural quando o módulo de Machine Learning da pós começar.
+- O modelo de risco existente (`score_fraude_modelo`) só foi comparado com a fraude real pela correlação (0,17) — avaliá-lo com métricas de classificação é o próximo passo natural quando o módulo de Machine Learning da pós começar.
 - `score_4` e `score_10` têm correlação alta entre si (0,59) — pode valer investigar se carregam a mesma informação.
 - Próximo passo: usar os padrões daqui como base para treinar e avaliar um modelo de classificação de fraude.
