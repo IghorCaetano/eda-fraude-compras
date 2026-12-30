@@ -31,11 +31,11 @@ Os arquivos de dados não estão neste repositório (veja `.gitignore`) — são
 | 1 | `2.notebooks/1-carregamento-dados.ipynb` | Carrega as 3 bases (Excel, CSV, JSON) e unifica em `df_completo` |
 | 2 | `2.notebooks/2-limpeza_dados.ipynb` | Corrige tipos, trata nulos e duplicatas, cria `pais_agrupado`, `dia_semana`, `hora_compra` |
 | 3 | `2.notebooks/3-analise_univariada.ipynb` | Distribuição de valores, taxa de fraude, distribuição por país |
-| 4 | `2.notebooks/4-analise_bivariada.ipynb` | Fraude por valor, por dia/hora, por entrega de documento, correlação entre scores |
+| 4 | `2.notebooks/4-analise_bivariada.ipynb` | Fraude por valor, por dia/hora, por entrega de documento e por país, correlação entre scores |
 
 ## Principais descobertas
 
-- **Brasil e Argentina concentram 95,7% das compras da base** (BR 74,4% + AR 21,3%).
+- **O Brasil tem a maior taxa de fraude** (5,5%, frente a 3,7% na Argentina e 2,5% nos demais países agrupados): concentra 82,2% das fraudes com 74,4% das compras.
 - **A taxa de fraude é mais alta na madrugada**: o pico de cada dia da semana ocorre às 2h ou às 3h e vai de 13,8% (domingo) a 27,4% (sexta, 3h), frente à taxa geral de 5%.
 - **O valor exposto à fraude é desproporcional ao volume**: só 5% das compras são fraude, mas isso representa R$ 547.271,12 — ticket médio de R$ 72,97, cerca de 74% maior que o ticket médio das compras legítimas (R$ 41,97).
 
